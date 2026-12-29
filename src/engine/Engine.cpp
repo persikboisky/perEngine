@@ -13,6 +13,8 @@
 #include <sstream>
 #include <vulkan/vulkan.hpp>
 
+#include <graphics/pipelines/PipelineRegistry.hpp>
+
 extern "C" {
 #include <lauxlib.h>
 #include <lua.h>
@@ -78,6 +80,7 @@ Engine::Engine() {
   initVMA();
   createCmdPool();
   createDescriptorPool();
+  createPipelineRegistry();
 }
 
 void Engine::initInstance() {
@@ -562,6 +565,11 @@ void Engine::createDescriptorPool() {
   } catch (...) {
     debug::THROW_ERR("Failed create vulkan descriptor pool");
   }
+}
+
+void Engine::createPipelineRegistry() {
+  pipelineRegistry =
+      std::unique_ptr<PipelineRegistry>(new PipelineRegistry(this));
 }
 
 static std::string calcSizeBytes(vk::DeviceSize size) {

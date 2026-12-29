@@ -6,14 +6,15 @@
 #define TESTENGINE_PIPELINELAYOUT_HPP
 
 #include "../../exports/macro.hpp"
-#include <vulkan/vulkan.hpp>
 #include <memory>
+#include <vulkan/vulkan.hpp>
 
 namespace perEngine {
 class PipelineRegistry;
 class PER_ENGINE_API PipelineLayout_HANDLE {
 protected:
   friend class PipelineRegistry;
+  friend class PipelineLayout;
 
 public:
   static std::unique_ptr<PipelineLayout_HANDLE> create(
@@ -35,7 +36,18 @@ private:
   PipelineRegistry *pipelineRegistry = nullptr;
 };
 
-class PER_ENGINE_API PipelineLayout {};
+class PER_ENGINE_API PipelineLayout {
+protected:
+  friend class PipelineRegistry;
+
+public:
+  ~PipelineLayout();
+
+private:
+  explicit PipelineLayout(PipelineLayout_HANDLE *handle);
+
+  PipelineLayout_HANDLE *handle = nullptr;
+};
 
 } // namespace perEngine
 

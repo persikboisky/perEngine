@@ -6,7 +6,6 @@
 #define TESTENGINE_PIPELINEPOOL_HPP
 
 #include "../../exports/macro.hpp"
-#include <cstdint>
 #include <memory>
 #include <unordered_map>
 #include <vulkan/vulkan.hpp>
@@ -27,12 +26,16 @@ protected:
   friend class DescriptorSetLayout;
   friend class PipelineLayout_HANDLE;
   friend class PipelineLayout;
+  friend class Engine;
 
 public:
   static std::unique_ptr<PipelineRegistry> create(
       const std::unique_ptr<Engine> &engine);
 
   ~PipelineRegistry();
+
+  PipelineRegistry(const PipelineRegistry&) = delete;
+  PipelineRegistry& operator=(const PipelineRegistry&) = delete;
 
   std::unique_ptr<DescriptorSetLayout> acquireDescriptorSetLayout(
       const vk::DescriptorSetLayoutCreateInfo &createInfo);
@@ -48,10 +51,8 @@ private:
   const Engine *engine = nullptr;
 
   std::unordered_map<uint64_t, std::unique_ptr<DescriptorSetLayout_HANDLE>>
-      dst_layouts = {};
-
-  std::unordered_map<uint64_t, std::unique_ptr<PipelineLayout_HANDLE>> layouts =
-      {};
+      dst_layouts;
+  std::unordered_map<uint64_t, std::unique_ptr<PipelineLayout_HANDLE>> layouts;
   // std::unordered_map<uint64_t, std::unique_ptr<GraphicsPipeline>>
   //     graphicsPipelines = {};
 };

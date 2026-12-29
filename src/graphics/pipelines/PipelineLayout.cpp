@@ -28,4 +28,14 @@ PipelineLayout_HANDLE::PipelineLayout_HANDLE(
   pipelineLayout =
       pipelineRegistry->engine->device.createPipelineLayout(createInfo);
 }
+
+PipelineLayout::~PipelineLayout() {
+  if (handle != nullptr) {
+    handle->pipelineRegistry->releasePipelineLayout(handle->cache);
+  }
+}
+
+PipelineLayout::PipelineLayout(PipelineLayout_HANDLE *handle)
+    : handle(handle) {}
+
 } // namespace perEngine

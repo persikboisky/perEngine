@@ -2,12 +2,15 @@
 // Created by kisly on 03.12.2026.
 //
 
+#include <vulkan/VImage.hpp>
+
 #include "Renderer_v1.hpp"
 
+#include "../pipelines/DescriptorSetLayout.hpp"
 #include "engine/Engine.hpp"
+#include "graphics/pipelines/PipelineRegistry.hpp"
 
 #include <debug/Logger.hpp>
-#include <vulkan/VImage.hpp>
 
 namespace perEngine {
 
@@ -365,10 +368,11 @@ void Renderer_v1::createAttachmentsDescriptorSets() {
 
   try {
     gBuffer.GBuffer_dst_layout =
-        engine->device.createDescriptorSetLayout(descriptorSetLayoutCreateInfo);
+        engine->pipelineRegistry->acquireDescriptorSetLayout(
+            descriptorSetLayoutCreateInfo);
 
     const std::vector dstSLayouts(
-        gBuffer.albedoImages.size(), gBuffer.GBuffer_dst_layout);
+        gBuffer.albedoImages.size(), gBuffer.GBuffer_dst_layout->getDescriptorSetLayout());
 
     auto descriptorSetAllocateInfo = vk::DescriptorSetAllocateInfo();
     descriptorSetAllocateInfo.descriptorPool = engine->descriptorPool;
@@ -456,7 +460,6 @@ void Renderer_v1::createSamplers() {
 void Renderer_v1::destroyAttachmentsDescriptorSets() {
   engine->device.freeDescriptorSets(
       engine->descriptorPool, gBuffer.GBuffer_dst_sets);
-  engine->device.destroyDescriptorSetLayout(gBuffer.GBuffer_dst_layout);
 }
 
 void Renderer_v1::destroyAttachments() {

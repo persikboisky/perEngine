@@ -12,6 +12,7 @@
 
 namespace perEngine {
 class LuaState;
+class PipelineRegistry;
 
 /**
  * @class Engine
@@ -126,6 +127,7 @@ private:
   void createFences();
   void createCmdPool();
   void createDescriptorPool();
+  void createPipelineRegistry();
 
   static void vmaAllocateCallback(
       VmaAllocator allocator,
@@ -155,6 +157,7 @@ private:
   vk::CommandBuffer g_utility_cmd = VK_NULL_HANDLE;
 
   vk::DescriptorPool descriptorPool = VK_NULL_HANDLE;
+  std::unique_ptr<PipelineRegistry> pipelineRegistry;
 
   /// global settings of engine
   inline static bool _engineDebugEnabled = false;

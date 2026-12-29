@@ -3,7 +3,7 @@
 //
 
 #include "PipelineRegistry.hpp"
-#include "DescriptorSetLayout_HANDLE.hpp"
+#include "DescriptorSetLayout.hpp"
 #include "PipelineLayout.hpp"
 #include "engine/Engine.hpp"
 #include <algorithm>
@@ -40,8 +40,24 @@ std::unique_ptr<DescriptorSetLayout> PipelineRegistry::
       new DescriptorSetLayout(ptr_handle));
 }
 
-// void PipelineRegistry::releaseDescriptorSetLayout(
-//     vk::DescriptorSetLayout *layout) {}
+std::unique_ptr<PipelineLayout> PipelineRegistry::acquirePipelineLayout(
+    const vk::PipelineLayoutCreateInfo &createInfo) {
+
+  const auto cache = cache::hash_pipeline_layout(createInfo);
+  if (!dst_layouts.contains(cache)) {
+    auto handle = PipelineLayout_HANDLE::create(cache, this, createInfo);
+    auto pipelineLayout =
+        std::unique_ptr<PipelineLayout>(new PipelineLayout(handle.get()));
+
+    handle->count++;
+    layouts[cache] = std::move(handle);
+    return std::move(pipelineLayout);
+  }
+
+  const auto ptr_handle = layouts[cache].get();
+  ptr_handle->count++;
+  return std::unique_ptr<PipelineLayout>(new PipelineLayout(ptr_handle));
+}
 
 PipelineRegistry::PipelineRegistry(const Engine *engine) : engine(engine) {}
 

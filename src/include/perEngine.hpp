@@ -8,7 +8,7 @@
 #include "../debug/Logger.hpp"
 #include "../engine/Engine.hpp"
 #include "../file/file.hpp"
-#include "../graphics/pipelines/DescriptorSetLayout_HANDLE.hpp"
+#include "../graphics/pipelines/DescriptorSetLayout.hpp"
 #include "../graphics/pipelines/PipelineRegistry.hpp"
 #include "../graphics/rendering/RendererInterface.hpp"
 #include "../graphics/rendering/Renderer_v1.hpp"

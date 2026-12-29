@@ -16,7 +16,7 @@ constexpr uint32_t FNV_PRIME_32 = 0x01000193U;
 constexpr uint64_t FNV_OFFSET_BASIS_64 = 0xcbf29ce484222325ULL;
 constexpr uint64_t FNV_PRIME_64 = 0x100000001b3ULL;
 
-constexpr uint32_t fnv1a_hash_32(const std::string_view str) noexcept {
+inline uint32_t fnv1a_hash_32(const std::string_view str) noexcept {
   uint32_t hash = FNV_OFFSET_BASIS_32;
   for (const char c : str) {
     hash ^= static_cast<uint8_t>(c);
@@ -25,7 +25,7 @@ constexpr uint32_t fnv1a_hash_32(const std::string_view str) noexcept {
   return hash;
 }
 
-constexpr uint64_t fnv1a_hash_64(const std::string_view str) noexcept {
+inline uint64_t fnv1a_hash_64(const std::string_view str) noexcept {
   uint64_t hash = FNV_OFFSET_BASIS_64;
   for (const char c : str) {
     hash ^= static_cast<uint64_t>(c);
@@ -34,12 +34,12 @@ constexpr uint64_t fnv1a_hash_64(const std::string_view str) noexcept {
   return hash;
 }
 
-constexpr uint64_t hash_combine(uint64_t hash, const uint64_t val) noexcept {
+inline uint64_t hash_combine(uint64_t hash, const uint64_t val) noexcept {
   hash ^= val + 0x9e3779b97f4a7c15UL + (hash << 6) + (hash >> 2);
   return hash;
 }
 
-constexpr uint64_t fnv1a_hash_64(uint64_t value) noexcept {
+inline uint64_t fnv1a_hash_64(uint64_t value) noexcept {
   uint64_t hash = FNV_OFFSET_BASIS_64;
 
   for (int i = 0; i < 8; ++i) {
@@ -51,7 +51,7 @@ constexpr uint64_t fnv1a_hash_64(uint64_t value) noexcept {
   return hash;
 }
 
-constexpr uint64_t hash_dset_layout(
+inline uint64_t hash_dset_layout(
     const vk::DescriptorSetLayoutCreateInfo &info) noexcept {
 
   uint64_t cache =
@@ -101,6 +101,32 @@ constexpr uint64_t hash_dset_layout(
   }
 
   cache = hash_combine(cache, bindings_hash);
+  return cache;
+}
+
+inline uint64_t hash_pipeline_layout(
+    const vk::PipelineLayoutCreateInfo &createInfo) noexcept {
+  uint64_t cache =
+      fnv1a_hash_64(static_cast<VkPipelineLayoutCreateFlags>(createInfo.flags));
+  cache = hash_combine(cache, fnv1a_hash_64(createInfo.pushConstantRangeCount));
+  cache = hash_combine(cache, fnv1a_hash_64(createInfo.setLayoutCount));
+
+  for (uint32_t i = 0; i < createInfo.pushConstantRangeCount; ++i) {
+    auto &pcr = createInfo.pPushConstantRanges[i];
+    cache = hash_combine(cache, fnv1a_hash_64(pcr.offset));
+    cache = hash_combine(cache, fnv1a_hash_64(pcr.size));
+    cache = hash_combine(
+        cache,
+        fnv1a_hash_64(static_cast<VkPipelineStageFlags>(pcr.stageFlags)));
+  }
+
+  for (uint32_t i = 0; i < createInfo.setLayoutCount; ++i) {
+    auto &dsl = createInfo.pSetLayouts[i];
+    auto raw_handle = static_cast<VkDescriptorSetLayout>(dsl);
+    cache = hash_combine(
+        cache, fnv1a_hash_64(reinterpret_cast<uintptr_t>(raw_handle)));
+  }
+
   return cache;
 }
 

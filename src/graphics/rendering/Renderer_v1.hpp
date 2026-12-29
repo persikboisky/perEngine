@@ -13,6 +13,8 @@ namespace perEngine {
 
 class VImage;
 class Engine;
+class PipelineRegistry;
+class DescriptorSetLayout;
 class PER_ENGINE_API Renderer_v1 : public IRenderer {
 protected:
   friend class RendererInterface;
@@ -22,6 +24,9 @@ public:
       const std::unique_ptr<Engine> &engine);
 
   ~Renderer_v1() override;
+
+  Renderer_v1(const Renderer_v1 &) = delete;
+  Renderer_v1 &operator=(const Renderer_v1 &) = delete;
 
 private:
   explicit Renderer_v1(Engine *engine);
@@ -71,7 +76,7 @@ private:
     std::vector<vk::ImageView> normalImageViews;
     std::vector<vk::ImageView> depthImageViews;
 
-    vk::DescriptorSetLayout GBuffer_dst_layout;
+    std::unique_ptr<DescriptorSetLayout> GBuffer_dst_layout;
     std::vector<vk::DescriptorSet> GBuffer_dst_sets;
   } gBuffer;
 
