@@ -7,16 +7,18 @@
 
 #include "../../exports/macro.hpp"
 #include <vulkan/vulkan.hpp>
+#include <memory>
 
 namespace perEngine {
 
 class PipelineRegistry;
+class PipelineLayout;
 class PER_ENGINE_API GraphicsPipeline {
 public:
 private:
-  PipelineRegistry* pipelinePool = nullptr;
+  PipelineRegistry* pipelineRegistry = nullptr;
 
-  vk::PipelineLayout pipelineLayout = nullptr;
+  std::unique_ptr<PipelineLayout> pipelineLayout;
   vk::Pipeline pipeline = nullptr;
 };
 

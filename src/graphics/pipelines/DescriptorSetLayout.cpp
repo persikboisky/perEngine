@@ -5,6 +5,7 @@
 #include "DescriptorSetLayout.hpp"
 #include "PipelineRegistry.hpp"
 #include "engine/Engine.hpp"
+#include <debug/Logger.hpp>
 
 namespace perEngine {
 std::unique_ptr<DescriptorSetLayout_HANDLE> DescriptorSetLayout_HANDLE::create(
@@ -36,6 +37,8 @@ DescriptorSetLayout::~DescriptorSetLayout() {
 }
 
 vk::DescriptorSetLayout DescriptorSetLayout::getDescriptorSetLayout() const {
+  if (handle == nullptr)
+    debug::THROW_ERR("PipelineRegistry was deleted");
   return handle->descriptorSetLayout;
 }
 

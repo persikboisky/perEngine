@@ -57,4 +57,10 @@ void writeBinFile(
 
   ofs.close();
 }
+
+bool isFile(const fs::path &filePath) {
+  std::error_code ec;
+  return fs::exists(filePath, ec) && fs::is_regular_file(filePath, ec);
+}
+
 } // namespace perEngine::file

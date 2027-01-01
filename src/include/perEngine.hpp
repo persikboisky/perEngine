@@ -13,7 +13,7 @@
 #include "../graphics/rendering/RendererInterface.hpp"
 #include "../graphics/rendering/Renderer_v1.hpp"
 #include "../project/Project.hpp"
-#include "../vulkan/Shader.hpp"
+#include "../vulkan/ShaderCompiler.hpp"
 #include "../window/Window.hpp"
 
 #endif // PER_ENGINE_PERENGINE_HPP

@@ -9,6 +9,9 @@
 #include <cstdint>
 #include <string>
 #include <vector>
+#include <filesystem>
+
+namespace fs = std::filesystem;
 
 namespace perEngine::file {
 
@@ -18,6 +21,9 @@ void PER_ENGINE_API
 writeBinFile(const std::string &path, const std::vector<char> &content);
 void PER_ENGINE_API
 writeBinFile(const std::string &path, const std::vector<uint32_t> &content);
+
+bool PER_ENGINE_API isFile(const fs::path& filePath);
+
 
 } // namespace perEngine::file
 

@@ -385,7 +385,11 @@ void Engine::chooseQueueFamilies() {
   for (const auto &queueFamily : queueFamilies) {
     if (queueFamily.queueFlags & vk::QueueFlagBits::eGraphics) {
       graphicsQueueFamilyIndex = queueFamilyIndex;
-      break;
+      if (glfwGetPhysicalDevicePresentationSupport(
+              instance, physicalDevice, graphicsQueueFamilyIndex) ==
+          GLFW_TRUE) {
+        break;
+      }
     }
     queueFamilyIndex++;
   }
